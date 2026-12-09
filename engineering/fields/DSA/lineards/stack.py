@@ -61,3 +61,95 @@ while True:
         print("Invalid choice")
         break
 
+
+
+# 2. Infix to Postfix Conversion using Stack
+class InfixToPostfix:
+    def __init__(self):
+        self.stack = []
+        self.precedence = {'+': 1, '-': 1, '*': 2, '/': 2, '%': 2, '^': 3}
+        self.right_associative = {'^'}
+
+    def is_empty(self):
+        return len(self.stack) == 0
+
+    def peek(self):
+        return self.stack[-1] if not self.is_empty() else None
+
+    def push(self, item):
+        self.stack.append(item)
+
+    def pop(self):
+        return self.stack.pop() if not self.is_empty() else None
+
+    def is_operand(self, ch):
+        return ch.isalnum()
+
+    def convert(self, expression):
+        self.stack = []
+        output = []
+
+        for ch in expression:
+            if ch == ' ':
+                continue
+
+            if self.is_operand(ch):
+                output.append(ch)
+
+            elif ch == '(':
+                self.push(ch)
+
+            elif ch == ')':
+                while not self.is_empty() and self.peek() != '(':
+                    output.append(self.pop())
+                if self.is_empty():
+                    raise ValueError("Mismatched parentheses: missing '('")
+                self.pop()
+
+            elif ch in self.precedence:
+                while (not self.is_empty() and self.peek() != '(' and
+                       (self.precedence[self.peek()] > self.precedence[ch] or
+                        (self.precedence[self.peek()] == self.precedence[ch]
+                         and ch not in self.right_associative))):
+                    output.append(self.pop())
+                self.push(ch)
+
+            else:
+                raise ValueError(f"Invalid character: {ch}")
+
+        while not self.is_empty():
+            if self.peek() == '(':
+                raise ValueError("Mismatched parentheses: missing ')'")
+            output.append(self.pop())
+
+        return ''.join(output)
+
+
+def main():
+    converter = InfixToPostfix()
+    print("Infix to Postfix Converter")
+    print("Supported operators: + - * / % ^ and ( )")
+    print("Type 'exit' to quit.\n")
+
+    while True:
+        expression = input("Enter infix expression: ").strip()
+
+        if expression.lower() == 'exit':
+            print("Goodbye!")
+            break
+
+        if not expression:
+            print("Please enter an expression.\n")
+            continue
+
+        try:
+            result = converter.convert(expression)
+            print(f"Postfix expression: {result}\n")
+        except ValueError as e:
+            print(f"Error: {e}\n")
+
+
+if __name__ == "__main__":
+    main()
+
+
