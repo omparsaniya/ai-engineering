@@ -71,8 +71,7 @@ def quick_sort(arr):
         less_than_pivot=[x for x in arr[1:] if x<=pivot]
         greater_than_pivot=[x for x in arr[1:] if x>pivot]
         return quick_sort(less_than_pivot)+[pivot]+quick_sort(greater_than_pivot)
-    print('Sorted array using quick sort is :',arr)
-    print("time complexity of quick sort is O(nlogn) and space complexity is O(logn)")
+    
 
 #6. LINEAR SEARCH
 def linear_search(arr,target):
@@ -280,4 +279,3 @@ size=int(input('enter the size of array'))
 arr=[]
 for i in range(size):
     arr.append(int(input('enter the element \n')))
-quick_sort(arr)
